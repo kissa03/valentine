@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ready for 7 Days of Love? 💖</title>
+
+<style>
+body {
+  background: radial-gradient(circle, #ffd6e8, #ff9acb);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Floating Black Hearts */
+.heart {
+  position: fixed;
+  color: black;
+  font-size: 12px;
+  opacity: 0.4;
+  animation: floatUp 8s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) scale(0.6);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.container {
+  background: #ffeaf4;
+  width: 100%;
+  max-width: 420px;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #c9184a;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+/* Bear image animation */
+.bear {
+  width: 200px;
+  max-width: 80%;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 80px;
+}
+
+button {
+  padding: 12px 26px;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+  margin: 8px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: white;
+  color: #c9184a;
+  position: absolute;
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+  h1 { font-size: 24px; }
+  .bear { width: 220px; }
+  button { font-size: 17px; }
+}
+
+/* Laptop */
+@media (min-width: 900px) {
+  .container { max-width: 480px; }
+  h1 { font-size: 26px; }
+  .bear { width: 240px; }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating Hearts Generator -->
+<script>
+for (let i = 0; i < 40; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "🖤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 6) + "s";
+  heart.style.fontSize = (30 + Math.random() * 10) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+  <h1>Will u be My Valentine 💖?</h1>
+
+  <!-- Bear Image -->
+  <img id="bear" src="valentien bear.gif" class="bear">
+
+  <script>
+  document.getElementById("bear").addEventListener("mouseover", function() {
+    this.src = "valentien bear.gif";
+  });
+  </script>
+
+  <div class="buttons">
+    <button id="yes" onclick="goNext()">YES 🖤✨</button>
+    <button id="no" onmouseover="moveNo()">NO 💔</button>
+  </div>
+</div>
+
+<script>
+function moveNo() {
+  let btn = document.getElementById("no");
+  btn.style.left = Math.random() * 250 + "px";
+  btn.style.top = Math.random() * 40 + "px";
+}
+</script>
+
+<script>
+function goNext() {
+  document.body.style.transition = "0.6s ease";
+  document.body.style.transform = "scale(1.1)";
+  document.body.style.opacity = "0";
+
+  setTimeout(() => {
+    window.location.href = "cards.html";
+  }, 600);
+}
+</script>
+
+</body>
+</html>

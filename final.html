@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Letter 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, #ffe0ec, #ffb3c6);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  padding: 20px;
+  overflow-y: auto; /* ✅ ENABLE SCROLL */
+}
+
+/* Container */
+.container {
+  max-width: 310px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: fadeIn 1s ease;
+}
+
+/* Title */
+h1 {
+  color: #c9184a;
+  margin-bottom: 12px;
+}
+
+/* Envelope */
+.envelope {
+  font-size: 60px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.envelope:hover {
+  transform: scale(1.1);
+}
+
+/* Letter */
+.letter {
+  display: none;
+  margin-top: 15px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #6d1b2a;
+  white-space: pre-line;
+  max-height: 65vh;  /* ✅ LIMIT HEIGHT */
+  overflow-y: auto;  /* ✅ SCROLL INSIDE LETTER */
+  padding-right: 5px;
+}
+
+/* Scrollbar Styling */
+.letter::-webkit-scrollbar {
+  width: 5px;
+}
+.letter::-webkit-scrollbar-thumb {
+  background: #ff4d6d;
+  border-radius: 10px;
+}
+
+/* Typewriter cursor */
+.cursor {
+  display: inline-block;
+  width: 6px;
+  height: 16px;
+  background: #c9184a;
+  animation: blink 0.6s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 16px;
+  color: black;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>A Letter For You 💖</h1>
+
+  <div id="envelope" class="envelope" onclick="openLetter()">💌</div>
+
+  <div id="letter" class="letter"></div>
+</div>
+
+<script>
+const message = `
+Hii Parkavi... 🖤  
+
+Romba naal achu la 
+namba peasi 😅
+
+Niga epdiyum xam ku prepare panitu 
+irupiga so intha msg kuda na ungaluku snd 
+panuvana nu therila  😁  
+
+sari na romba time waste pannala solla 
+vanthatha solra first...
+
+Happy Valentine’s Day 💖  
+I LOVE YOU  always 💌
+
+i hope your being happy with me 
+i think so 😅
+
+I know i am not a kind of boyfriend u expected
+but i will try to be the one...
+so don't leave me for any reason...
+I will always be there for you if you need me 
+just snd me a single msg i will be surly there for you
+
+romba neram eduthu kitta nu 
+neanaikura 😅 
+sari niga xam ku nalla prepare panuga
+apo apo na orutha iruka athayum nanachu paruga 😅😁 
+altest epoo free a irukigalo oru single msg panuga 
+suppose padichitu irunthigana padikura nathu 
+oru msg snd panuga... 
+
+so solla vendiyatha solita nu neanaikura 🥰
+
+i love you so much parkavi...💖
+
+plzz don’t forget me, okay 🫶
+`;
+
+let index = 0;
+
+function openLetter() {
+  document.getElementById("envelope").innerHTML = "📜";
+  let letter = document.getElementById("letter");
+  letter.style.display = "block";
+
+  let interval = setInterval(() => {
+    letter.innerHTML = message.substring(0, index) + '<span class="cursor"></span>';
+    index++;
+
+    if (index > message.length) clearInterval(interval);
+  }, 40);
+}
+
+/* Floating hearts background */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "🖤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}, 300);
+</script>
+
+</body>
+</html>

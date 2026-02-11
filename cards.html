@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Love Cards 💌</title>
+
+
+<style>
+  .card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  animation: popUp 0.6s ease forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.card:nth-child(6) { animation-delay: 0.6s; }
+.card:nth-child(7) { animation-delay: 0.7s; }
+.card:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes popUp {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+  
+body {
+  background-color: #ffccd5;
+  font-family: Segoe UI, sans-serif;
+  text-align: center;
+  padding: 15px;
+  margin: 0;
+}
+
+h1 {
+  color: #c9184a;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+
+/* Layout Wrapper */
+.page-layout {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  gap: 15px;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Side GIFs */
+.side-gif {
+  width: 100%;
+  max-width: 160px;
+  border-radius: 15px;
+}
+
+/* Cards Grid */
+.cards-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* Card Style */
+.card {
+  background: white;
+  padding: 16px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+  transition: 0.3s;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.card:hover {
+  transform: scale(1.04);
+}
+
+/* Button */
+button {
+  padding: 12px 28px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  margin-top: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #d62839;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-gif {
+    max-width: 140px;
+    margin: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .side-gif {
+    width: 120px; /* Slightly smaller on phones */
+  }
+}
+
+/* 📲 TABLET */
+@media (min-width: 600px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card {
+    font-size: 16px;
+  }
+}
+
+/* 💻 LAPTOP */
+@media (min-width: 900px) {
+  .cards-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card {
+    font-size: 17px;
+  }
+}
+.fade-out {
+  opacity: 0;
+  transform: scale(1.1);
+  transition: 0.6s ease;
+}
+
+</style>
+
+</head>
+
+<body>
+
+  
+<h1>Love Cards For You 💕</h1>
+
+<div class="page-layout">
+
+  <!-- LEFT GIF -->
+  <img src="milk-and-mocha.gif" class="side-gif">
+
+  <!-- CARDS -->
+  <div class="cards-container">
+    <div class="card">Talking to you is never a burden 💬🖤 I can listen to you for as long as you want 🥰✨</div>
+    <div class="card">No matter how many ups and downs we go through 💖🌧️🌤️, my love for you will always remain strong 🫶🖤</div>
+    <div class="card">Even when I was hurt 💔, my love for you only grew stronger ❤️‍🔥, never weaker 💞</div>
+    <div class="card">No matter what happens, I’m not leaving you 💖 I’ll stay with you through every downfall 🫂 Any problem  we’ll solve it together 🖤✨</div>
+    <div class="card">I don’t get attached easily, but with you, I did and I believe this love will last forever 🫶🖤 I love you 💞</div>
+    <div class="card">Since May 25, 2024, time flew without me noticing 🫶 You’ve stayed with me till now and I believe you always will 💞🥰</div>
+    <div class="card">I might seem strong, but I do get hurt sometimes 💔 Even then, my heart never stops thinking about you 💞 No matter what happens, I’ll always care about you 🫶🖤 And I want to be honest — it hurts me when you talk about other boys while we’re chatting. I don’t know if it’s jealousy or just how deeply I feel for you, but it really affects my heart… because you mean so much to me 💘 I feel all of this deeply, but sometimes I’m unable to express it to you 💫</div>
+    <div class="card">Please text me sometimes 💌 I sometimes feel like you’ve forgotten me, and it makes me a little emotional 💔 So whenever you get time, send me a message 💬 If you’re busy or just studying, at least let me know 📚😊 Text me whenever you’re free 🫶✨ happy valentines day🖤✨</div>
+  </div>
+
+  <!-- RIGHT GIF -->
+  <img src="milk-and-mocha-gif-mocha-makeing-love.gif" class="side-gif">
+
+</div>
+
+<br>
+<button onclick="goNext()">Next ➜</button>
+<script>
+function goNext() {
+  document.body.classList.add("fade-out");
+
+  setTimeout(() => {
+    window.location.href = "memories.html";
+  }, 600);
+}
+</script>
+<script>
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.classList.add("floating-heart");
+  heart.innerHTML = "🖤";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  heart.style.animationDuration = Math.random() * 1 + 5 + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+
+}, 300);
+</script>
+
+</body>
+</html>
+<style>/* Floating black hearts background */
+.floating-heart {
+  position: fixed;
+  bottom: -20px;
+  color: rgba(0,0,0,0.25);
+  font-size: 12px;
+  animation: floatHeart 6s linear forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Keep content above hearts */
+body * {
+  position: relative;
+  z-index: 2;
+}
+</style>
